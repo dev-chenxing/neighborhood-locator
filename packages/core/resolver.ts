@@ -24,9 +24,9 @@ export function getAddressNumber(street: string, address: string): number {
   return 0;
 }
 
-export function 匹配所属社区(address: string): string | undefined {
-  for (const street in 街道映射) {
-    const neighborhoods = (街道映射 as 街道号数映射)[street];
+export function 按映射匹配(address: string, 映射: 街道号数映射): string | undefined {
+  for (const street in 映射) {
+    const neighborhoods = 映射[street];
     if (!neighborhoods) continue;
     if (!address.includes(street)) continue;
 
@@ -54,4 +54,8 @@ export function 匹配所属社区(address: string): string | undefined {
   }
 
   return undefined;
+}
+
+export function 匹配所属社区(address: string): string | undefined {
+  return 按映射匹配(address, 街道映射 as 街道号数映射);
 }

@@ -1,0 +1,9 @@
+{
+  "name": "@neighborhood-locator/park",
+  "private": true,
+  "type": "module",
+  "module": "./index.ts",
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
